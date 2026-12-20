@@ -1,0 +1,6 @@
+{
+  "name": "Aurum Originals",
+  "description": "A luxury obsidian-and-gold provably fair arcade featuring all twelve original games—Crash, Dice, Mines, Plinko, Limbo, Keno, Dragon Tower, Hilo, Coinflip, Wheel, Blackjack, and Roulette—with authentic 99% RTP payouts and real-time animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

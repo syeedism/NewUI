@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #11100E;
+  --color-surface: #1A1815;
+  --color-elevated: #23201C;
+  --color-hover: #2C2823;
+  --color-hairline: #302C26;
+  --color-hairline-strong: #433D34;
+
+  --color-ink: #F4F0E8;
+  --color-muted: #A39A8C;
+  --color-subtle: #787064;
+
+  --color-gold: #E5A93C;
+  --color-gold-bright: #F4C364;
+  --color-gold-deep: #B88022;
+  --color-gold-ink: #11100E;
+
+  --color-jade: #2EC486;
+  --color-crimson: #E55B4D;
+  --color-amber: #F08A3C;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #11100E;
+    color: #F4F0E8;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #141210;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #302C26;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A4338;
+  }
+
+  /* Hide number input spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile range input */
+input[type="range"].aurum-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].aurum-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 9999px;
+}
+
+input[type="range"].aurum-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -7px;
+  border-radius: 6px;
+  background: #F4F0E8;
+  border: 2px solid #E5A93C;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].aurum-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].aurum-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #F4F0E8;
+  border: 2px solid #E5A93C;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Smooth keyframes */
+@keyframes aurum-pop {
+  0% {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes aurum-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes aurum-card-deal {
+  0% {
+    transform: translate(36px, -28px) rotate(6deg) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes aurum-coin-flip {
+  0% {
+    transform: rotateY(0deg) scale(1) translateY(0);
+  }
+  25% {
+    transform: rotateY(360deg) scale(1.14) translateY(-34px);
+  }
+  50% {
+    transform: rotateY(720deg) scale(1.22) translateY(-48px);
+  }
+  75% {
+    transform: rotateY(1080deg) scale(1.12) translateY(-22px);
+  }
+  100% {
+    transform: rotateY(var(--coin-target, 1440deg)) scale(1) translateY(0);
+  }
+}
+
+.animate-aurum-pop {
+  animation: aurum-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-aurum-shake {
+  animation: aurum-shake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-aurum-deal {
+  animation: aurum-card-deal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurum-pop,
+  .animate-aurum-shake,
+  .animate-aurum-deal {
+    animation: none !important;
+  }
+}
