@@ -55,10 +55,10 @@ export function BetPanel({
       className="w-full shrink-0 bg-[#1A1815] border-t border-[#2B2722] p-4 sm:p-5 flex flex-col gap-3.5"
     >
       <div
-        className={`grid grid-cols-1 gap-4 lg:gap-5 lg:items-end ${
+        className={`grid grid-cols-1 gap-4 lg:items-end ${
           hasControls
-            ? 'lg:grid-cols-[minmax(260px,1.05fr)_minmax(240px,1.15fr)_minmax(220px,0.85fr)]'
-            : 'lg:grid-cols-[minmax(280px,1.25fr)_minmax(240px,0.8fr)]'
+            ? 'lg:grid-cols-[minmax(200px,1.05fr)_minmax(195px,1.15fr)_minmax(165px,0.85fr)]'
+            : 'lg:grid-cols-[minmax(240px,1.25fr)_minmax(200px,0.8fr)]'
         }`}
       >
         {/* Bet Amount */}

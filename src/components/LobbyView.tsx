@@ -15,8 +15,12 @@ const CATEGORIES: { id: 'all' | GameMeta['category']; label: string }[] = [
 
 export function LobbyView({
   onSelectGame,
+  disabledGames = [],
+  featuredGameId = 'crash',
 }: {
   onSelectGame: (id: PlayableGameId) => void;
+  disabledGames?: PlayableGameId[];
+  featuredGameId?: PlayableGameId;
 }) {
   const [category, setCategory] = useState<'all' | GameMeta['category']>('all');
   const [query, setQuery] = useState('');
@@ -61,11 +65,11 @@ export function LobbyView({
             <button
               type="button"
               data-start="true"
-              onClick={() => onSelectGame('crash')}
+              onClick={() => onSelectGame(featuredGameId)}
               className="px-5 py-2.5 rounded-lg bg-[#E5A93C] hover:bg-[#F4C364] text-[#11100E] text-sm font-display font-semibold flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Play className="w-4 h-4 fill-current" />
-              Play Crash
+              Play {GAMES_CATALOG.find((g) => g.id === featuredGameId)?.name || 'Crash'}
             </button>
             <button
               type="button"
@@ -115,12 +119,16 @@ export function LobbyView({
 
       {/* Games Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4">
-        {filtered.map((game) => (
+        {filtered.map((game) => {
+          const isPaused = disabledGames.includes(game.id);
+          return (
           <button
             key={game.id}
             type="button"
             onClick={() => onSelectGame(game.id)}
-            className="group text-left rounded-xl overflow-hidden bg-[#1A1815] border border-[#2B2722] hover:border-[#E5A93C]/70 transition-all duration-200 hover:-translate-y-1 cursor-pointer flex flex-col"
+            className={`group text-left rounded-xl overflow-hidden bg-[#1A1815] border border-[#2B2722] hover:border-[#E5A93C]/70 transition-all duration-200 hover:-translate-y-1 cursor-pointer flex flex-col ${
+              isPaused ? 'opacity-65' : ''
+            }`}
           >
             <div className="aspect-[4/3] w-full bg-[#151310] overflow-hidden relative">
               {game.image ? (
@@ -134,6 +142,11 @@ export function LobbyView({
                 <div className="w-full h-full transition-transform duration-300 group-hover:scale-105">
                   <GameArtworkSvg id={game.id} />
                 </div>
+              )}
+              {isPaused && (
+                <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-[#11100E]/90 border border-[#E55B4D]/50 text-[#F09188] text-[10px] font-semibold">
+                  Paused
+                </span>
               )}
               <div
                 className="absolute inset-x-0 bottom-0 h-14 pointer-events-none"
@@ -156,7 +169,8 @@ export function LobbyView({
               </div>
             </div>
           </button>
-        ))}
+          );
+        })}
       </div>
 
       {filtered.length === 0 && (

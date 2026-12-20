@@ -10,6 +10,8 @@ export function WalletModal({
   totalBets,
   onAddFunds,
   onResetBankroll,
+  allowFreeRefills = true,
+  startingBalance = 10000,
 }: {
   open: boolean;
   onClose: () => void;
@@ -19,6 +21,8 @@ export function WalletModal({
   totalBets: number;
   onAddFunds: (amount: number) => void;
   onResetBankroll: () => void;
+  allowFreeRefills?: boolean;
+  startingBalance?: number;
 }) {
   if (!open) return null;
 
@@ -83,18 +87,24 @@ export function WalletModal({
 
           <div className="flex flex-col gap-2">
             <span className="text-xs text-[#A39A8C] font-medium">Top Up Free Credits</span>
-            <div className="grid grid-cols-3 gap-2">
-              {[500, 1000, 5000].map((amt) => (
-                <button
-                  key={amt}
-                  type="button"
-                  onClick={() => onAddFunds(amt)}
-                  className="py-2.5 rounded-lg bg-[#E5A93C] hover:bg-[#F4C364] text-[#11100E] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5" />${amt.toLocaleString()}
-                </button>
-              ))}
-            </div>
+            {allowFreeRefills ? (
+              <div className="grid grid-cols-3 gap-2">
+                {[500, 1000, 5000].map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => onAddFunds(amt)}
+                    className="py-2.5 rounded-lg bg-[#E5A93C] hover:bg-[#F4C364] text-[#11100E] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" />${amt.toLocaleString()}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-lg bg-[#151310] border border-[#2B2722] px-3 py-2.5 text-xs text-[#8F877B]">
+                Free wallet refills are currently disabled by the admin.
+              </div>
+            )}
           </div>
 
           <button
@@ -103,7 +113,7 @@ export function WalletModal({
             className="w-full py-2.5 rounded-lg bg-[#26221D] hover:bg-[#322D26] border border-[#38332C] text-xs font-medium text-[#D5CEC2] flex items-center justify-center gap-2 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset Balance to $10,000.00
+            Reset Balance to {formatMoney(startingBalance)}
           </button>
         </div>
       </div>
